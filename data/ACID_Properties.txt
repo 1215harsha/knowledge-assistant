@@ -1,0 +1,5 @@
+ACID Properties: Database transaction properties ensuring reliability: 
+Atomicity (all or nothing), 
+Consistency (valid state), 
+Isolation (concurrent transactions don't interfere), 
+Durability (saved data persists).

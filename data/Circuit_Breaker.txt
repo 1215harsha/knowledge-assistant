@@ -1,0 +1,3 @@
+Circuit Breaker: A design pattern that detects failures (like a slow database) and 
+temporarily stops sending requests to the failing service, preventing cascading failures 
+across the system.

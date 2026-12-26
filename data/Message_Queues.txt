@@ -1,0 +1,3 @@
+Message Queues: Asynchronous communication tools (like Kafka or RabbitMQ) that decouple 
+services. Producers send messages to a queue, and consumers process them later, 
+smoothing out traffic spikes.

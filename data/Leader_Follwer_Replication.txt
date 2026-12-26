@@ -1,0 +1,3 @@
+Leader-Follower Replication: One database node (Leader) handles all writes and
+ replicates data to read-only nodes (Followers). This improves read throughput but can
+  cause replication lag.

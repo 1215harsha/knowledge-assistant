@@ -1,0 +1,136 @@
+[
+  {
+    "question": "What is the CAP theorem?",
+    "expected_keywords": [
+      "consistency",
+      "availability",
+      "partition tolerance"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "Explain ACID properties",
+    "expected_keywords": [
+      "atomicity",
+      "consistency",
+      "isolation",
+      "durability"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is consistent hashing?",
+    "expected_keywords": [
+      "hash",
+      "distributed",
+      "servers",
+      "keys"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is load balancing?",
+    "expected_keywords": [
+      "load",
+      "server",
+      "traffic",
+      "distribute"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is a CDN?",
+    "expected_keywords": [
+      "content delivery",
+      "cache",
+      "servers",
+      "latency"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is rate limiting?",
+    "expected_keywords": [
+      "request",
+      "limit",
+      "time period",
+      "abuse"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is the circuit breaker pattern?",
+    "expected_keywords": [
+      "failure",
+      "requests",
+      "service",
+      "cascading"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is horizontal scaling?",
+    "expected_keywords": [
+      "horizontal",
+      "machines",
+      "servers",
+      "capacity"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is vertical scaling?",
+    "expected_keywords": [
+      "vertical",
+      "machine",
+      "RAM",
+      "CPU"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is blue-green deployment?",
+    "expected_keywords": [
+      "blue",
+      "green",
+      "deployment",
+      "traffic"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is message queue?",
+    "expected_keywords": [
+      "queue",
+      "message",
+      "asynchronous",
+      "consumers"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "What is database sharding?",
+    "expected_keywords": [
+      "shard",
+      "database",
+      "servers",
+      "data"
+    ],
+    "should_answer": true
+  },
+  {
+    "question": "Who won the 1998 World Cup?",
+    "expected_keywords": [],
+    "should_answer": false
+  },
+  {
+    "question": "What is the weather in Tokyo?",
+    "expected_keywords": [],
+    "should_answer": false
+  },
+  {
+    "question": "How do I bake a chocolate cake?",
+    "expected_keywords": [],
+    "should_answer": false
+  }
+]

@@ -1,0 +1,4 @@
+Load Balancing: A load balancer distributes incoming network traffic across multiple servers 
+to ensure no single server bears too much load. It improves responsiveness and availability. 
+If one server fails, the load balancer redirects traffic to the remaining healthy ones.
+ngnix is a real world tool used to implement or manage the server .

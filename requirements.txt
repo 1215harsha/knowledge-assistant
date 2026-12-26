@@ -1,0 +1,19 @@
+langchain==0.3.14
+langchain-community==0.3.14
+langchain-openai==0.2.4
+langchain-text-splitters==0.3.3
+
+faiss-cpu==1.8.0.post1
+
+sentence-transformers==2.5.1
+transformers==4.45.0
+
+fastapi==0.115.0
+uvicorn==0.30.6
+python-dotenv==1.0.1
+pydantic==2.8.2
+pydantic-settings==2.8.1
+slowapi==0.1.9
+
+# FAISS 1.8 wheels require the NumPy 1.x ABI.
+numpy==1.26.4

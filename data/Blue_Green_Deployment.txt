@@ -1,0 +1,3 @@
+Blue-Green Deployment: A release strategy where two identical production environments 
+(Blue and Green) exist. Only one serves live traffic. New versions are deployed to the 
+idle environment, tested, and then traffic is switched.

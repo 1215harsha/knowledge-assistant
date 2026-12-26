@@ -1,0 +1,4 @@
+Horizontal Scaling: Adding more machines to your pool of resources 
+(e.g., adding more web servers). This is preferred over vertical scaling 
+(upgrading a single machine) for high-availability systems.
+it needs extra servers with same ram and config according to its parallel servers.

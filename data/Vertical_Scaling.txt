@@ -1,0 +1,4 @@
+Vertical Scaling: Increasing the power of an existing machine (e.g., adding more RAM or CPU).
+ It has a hard limit and creates a single point of failure.
+it is used to say generally that increasing ram or capacity of a server and later 
+the optimization is horizontal scaling.

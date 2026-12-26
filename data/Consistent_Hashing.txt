@@ -1,0 +1,3 @@
+Consistent Hashing: A technique used in distributed systems (like caching or sharding) 
+to minimize reorganization when servers are added or removed. Only a fraction of keys need 
+to be remapped.

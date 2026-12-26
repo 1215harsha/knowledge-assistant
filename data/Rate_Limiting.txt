@@ -1,0 +1,3 @@
+Rate Limiting: Controlling the number of requests a user can make in a given time period to
+ prevent abuse and ensure system stability. Often implemented using token bucket or 
+ sliding window algorithms.

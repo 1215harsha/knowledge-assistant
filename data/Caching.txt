@@ -1,0 +1,3 @@
+Caching: Storing frequently accessed data in fast memory (like Redis or Memcached)
+ to reduce database load and latency. A common strategy is "Cache-Aside," where the app
+  checks the cache first, then the database.
