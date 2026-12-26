@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import handler from './api/ask.mjs'
+import {retrieve as handler} from './api/ask.mjs'
 import cases from '../eval_cases.json' with {type:'json'}
 
 function ask(question,context=[]){

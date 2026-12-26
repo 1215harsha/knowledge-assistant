@@ -5,6 +5,7 @@ let library=[]
 let context=[]
 let history=[]
 let latest=0
+let lastQuestion=""
 try{history=JSON.parse(localStorage.getItem('questions')||'[]')}catch{}
 function element(tag,text){
   const node=document.createElement(tag)
@@ -23,7 +24,7 @@ function recent(){
   area.append(element('small','RECENT ON THIS DEVICE'))
   const row=element('div','')
   row.className='row'
-  for(const item of history)row.append(button(item.question,()=>ask(item.question,item.context)))
+  for(const item of history)row.append(button(item.question,()=>ask(item.question,item.context,item.prior||"")))
   row.append(button('Clear history',()=>{
     history=[]
     try{localStorage.removeItem('questions')}catch{}
@@ -41,19 +42,25 @@ function suggestions(){
   const prompts=['Horizontal vs vertical scaling','What is consistent hashing?','How does a CDN work?']
   select('#suggestions').replaceChildren(...prompts.map(q=>button(q,()=>ask(q,[]))))
 }
-async function ask(question,previous=context){
+async function ask(question,previous=context,prior=previous===context?lastQuestion:""){
   if(!question.trim())return
   const request=++latest
-  output.textContent='Searching the library…'
+  const generate=select('#generate').checked
+  output.textContent=generate?'Searching notes and generating an answer…':'Searching notes…'
   try{
-    const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,context:previous})})
-    if(!response.ok)throw Error()
+    const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,context:previous,previous:generate?prior:"",generate})})
     const data=await response.json()
+    if(!response.ok){
+      if(request===latest)output.textContent=data.error||'Please try again.'
+      return
+    }
     if(request!==latest)return
+    lastQuestion=generate?question:""
     context=data.sources
     input.value=''
     input.placeholder=context.length?'Ask a follow-up or start a new topic…':'Try another question…'
     const card=element('article','')
+    card.append(element('small',data.mode==='generated'?'AI ANSWER · NEMOTRON 3.5 LIGHTNING':generate?'LIBRARY ONLY · AI UNAVAILABLE':'LIBRARY ANSWER'))
     card.append(element('h2',question),element('p',data.answer))
     for(const [index,title] of context.entries()){
       const source=library.find(item=>item.title===title)
@@ -63,7 +70,7 @@ async function ask(question,previous=context){
         element('b','Example'),element('p',source.example),element('b','Trade-off'),element('p',source.tradeoff))
       card.append(details)
     }
-    if(context.length){
+    if(context.length||data.mode==='generated'){
       const row=element('div','')
       row.className='row'
       const copy=button('Copy answer',async()=>{
@@ -74,11 +81,15 @@ async function ask(question,previous=context){
       card.append(row)
     }
     output.replaceChildren(card)
-    history=[{question,context:previous},...history.filter(item=>item.question!==question)].slice(0,8)
+    history=[{question,context:previous,prior:generate?prior:""},...history.filter(item=>item.question!==question)].slice(0,8)
     try{localStorage.setItem('questions',JSON.stringify(history))}catch{}
     recent()
     output.scrollIntoView({block:'nearest'})
   }catch{if(request===latest)output.textContent='Library unavailable. Please try again.'}
+}
+select('#generate').onchange=()=>{
+  lastQuestion=''
+  context=[]
 }
 select('form').onsubmit=event=>{event.preventDefault();ask(input.value)}
 input.onkeydown=event=>{
@@ -87,6 +98,7 @@ input.onkeydown=event=>{
 select('#reset').onclick=()=>{
   latest++
   context=[]
+  lastQuestion=""
   input.value=''
   input.placeholder='Ask a question or compare two concepts…'
   output.replaceChildren()

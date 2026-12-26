@@ -16,7 +16,7 @@ aside button{display:block;text-align:left;border:none;background:transparent;wi
 input{width:100%;margin:14px 0;border:1px solid #ccd5dc;border-radius:8px;padding:9px;font-size:14px}
 form,article{background:white;padding:20px;border-radius:15px;border:1px solid #d6dce3;box-shadow:0 4px 18px #12345009}
 form:focus-within{outline:2px solid #466ec5}textarea{border:0;resize:vertical;width:100%;min-height:76px;outline:none;font-size:18px}
-form button{display:block;margin-left:auto;background:#244eae;color:white;padding:10px 22px}form button:hover,form button:focus-visible{background:#163681}
+form input[type=checkbox]{width:auto;margin:0 8px 0 0}form label{display:block;font-size:14px;margin:6px 0 12px}form button{display:block;margin-left:auto;background:#244eae;color:white;padding:10px 22px}form button:hover,form button:focus-visible{background:#163681}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 article{margin:20px 0}h2{font-size:21px;line-height:1.35;overflow-wrap:anywhere;margin:0 0 12px}
 details{border-top:1px solid #ddd;padding:12px 0}summary{cursor:pointer;color:#244eae;font-weight:600}
@@ -25,8 +25,8 @@ p{white-space:pre-line}#recent button{max-width:100%;white-space:nowrap;text-ove
 </style></head>
 <body><header><strong><b>◈</b> Knowledge Assistant</strong><button id="reset">New question</button></header>
 <main><aside><small>LIBRARY · 14 NOTES</small><input type="search" placeholder="Find a topic" aria-label="Filter notes"><nav></nav></aside>
-<section><small>SYSTEM DESIGN</small><h1>What would you like to understand?</h1>
-<form><textarea maxlength="500" required aria-label="Question" placeholder="Ask a question or compare two concepts…"></textarea><button>Ask question ↗</button></form>
+<section><small>SYSTEM DESIGN · AI ASSISTANT</small><h1>What would you like to understand?</h1>
+<form><textarea maxlength="500" required aria-label="Question" placeholder="Ask a question or compare two concepts…"></textarea><label><input type="checkbox" id="generate">Generate with NVIDIA via Vercel AI Gateway</label><button>Ask question ↗</button></form><p style="font-size:13px;color:#495e79">With AI enabled, your question, previous question for context and matched notes go to NVIDIA Nemotron via Vercel AI Gateway. Keep private information out of prompts.</p>
 <div class="row" id="suggestions"></div>
 <div id="answer" aria-live="polite"></div>
 <div id="recent"></div></section></main>
