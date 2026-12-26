@@ -1,38 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knowledge Assistant</title>
-<style>body{margin:0;background:#f4f6f2;color:#183b35;font:17px/1.6 system-ui}main{max-width:820px;margin:6vh auto;padding:20px}small{letter-spacing:2px;font-weight:bold;color:#327364}h1{font:clamp(36px,7vw,68px) Georgia;margin:20px 0}input{font:inherit;width:100%;box-sizing:border-box;padding:18px;border:1px solid #59887e;border-radius:12px}article{background:white;border-radius:14px;padding:22px;margin:16px 0}h2{margin:0;font-size:21px}button{cursor:pointer;color:inherit;background:#deebe2;padding:10px 14px;border:0;border-radius:24px;margin:12px 6px 12px 0}</style>
-<main><small>SYSTEM DESIGN / 14 SOURCES</small><h1>Knowledge Assistant</h1>
-<p>Ask a question to find answers quoted from the system design library.</p>
-<form><input required maxlength="500" aria-label="Your question" placeholder="How does caching reduce database load?"><button style="background:#183b35;color:white">Ask a question</button></form>
-<div id="topics"></div><section aria-live="polite"></section></main>
-<script>
-const form=document.querySelector('form');
-const input=document.querySelector('input');
-const results=document.querySelector('section');
-for(const question of ['What is the CAP theorem?', 'Horizontal vs vertical scaling','How does rate limiting work?']){
- const button=document.createElement('button');
- button.textContent=question;
- button.onclick=()=>{input.value=question;form.requestSubmit()};
- document.querySelector('#topics').append(button);
-}
-let request=0;
-form.onsubmit=async event=>{
- event.preventDefault();
- const current=++request;
- results.textContent='Searching sources…';
- try{
-  const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})});
-  if(!response.ok)throw Error();
-  const data=await response.json();
-  if(current!==request)return;
-  const card=document.createElement('article');
-  card.style.whiteSpace='pre-line';
-  card.textContent=data.answer;
-  results.replaceChildren(card);
-  data.sources.forEach((source,i)=>{
-   const label=document.createElement('div');
-   label.textContent='['+(i+1)+'] '+source;
-   results.append(label);
-  });
- }catch{if(current===request)results.textContent='Could not reach the library. Please try again.'}
-};
-</script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Assistant · System design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#202f3d;font:16px/1.6 system-ui}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 5%;border-bottom:1px solid #d7dfe2;background:white}
+header strong{letter-spacing:-.6px;font-size:19px}b{color:#3059b8}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6%;max-width:1250px;margin:auto;padding:36px 5%}
+aside{border-right:1px solid #deded9;padding-right:20px}
+h1{font:clamp(37px,4.5vw,61px)/1.06 Georgia;letter-spacing:-.04em;margin:12px 0 22px}
+small{font-size:12px;letter-spacing:1.6px;font-weight:650;color:#495e79}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #cbd5de;border-radius:10px;padding:8px 14px;background:white;font-size:14px}
+button:hover,button:focus-visible{background:#e9effc;border-color:#3762bd}
+aside button{display:block;text-align:left;border:none;background:transparent;width:100%;padding:6px 8px}
+input{width:100%;margin:14px 0;border:1px solid #ccd5dc;border-radius:8px;padding:9px;font-size:14px}
+form,article{background:white;padding:20px;border-radius:15px;border:1px solid #d6dce3;box-shadow:0 4px 18px #12345009}
+form:focus-within{outline:2px solid #466ec5}textarea{border:0;resize:vertical;width:100%;min-height:76px;outline:none;font-size:18px}
+form button{display:block;margin-left:auto;background:#244eae;color:white;padding:10px 22px}form button:hover,form button:focus-visible{background:#163681}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+article{margin:20px 0}h2{font-size:21px;line-height:1.35;overflow-wrap:anywhere;margin:0 0 12px}
+details{border-top:1px solid #ddd;padding:12px 0}summary{cursor:pointer;color:#244eae;font-weight:600}
+p{white-space:pre-line}#recent button{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:740px){main{display:flex;flex-direction:column-reverse;gap:24px;padding-top:24px}aside{border:0}header strong{font-size:16px}header button{white-space:nowrap}}
+</style></head>
+<body><header><strong><b>◈</b> Knowledge Assistant</strong><button id="reset">New question</button></header>
+<main><aside><small>LIBRARY · 14 NOTES</small><input type="search" placeholder="Find a topic" aria-label="Filter notes"><nav></nav></aside>
+<section><small>SYSTEM DESIGN</small><h1>What would you like to understand?</h1>
+<form><textarea maxlength="500" required aria-label="Question" placeholder="Ask a question or compare two concepts…"></textarea><button>Ask question ↗</button></form>
+<div class="row" id="suggestions"></div>
+<div id="answer" aria-live="polite"></div>
+<div id="recent"></div></section></main>
+<script type="module" src="/app.js"></script></body></html>
