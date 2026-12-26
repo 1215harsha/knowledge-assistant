@@ -1,0 +1,58 @@
+[
+  {
+    "title": "ACID Properties",
+    "body": "ACID Properties: Database transaction properties ensuring reliability: \nAtomicity (all or nothing), \nConsistency (valid state), \nIsolation (concurrent transactions don't interfere), \nDurability (saved data persists)."
+  },
+  {
+    "title": "Blue Green Deployment",
+    "body": "Blue-Green Deployment: A release strategy where two identical production environments \n(Blue and Green) exist. Only one serves live traffic. New versions are deployed to the \nidle environment, tested, and then traffic is switched."
+  },
+  {
+    "title": "Caching",
+    "body": "Caching: Storing frequently accessed data in fast memory (like Redis or Memcached)\n to reduce database load and latency. A common strategy is \"Cache-Aside,\" where the app\n  checks the cache first, then the database."
+  },
+  {
+    "title": "CAP Theorem",
+    "body": "CAP Theorem: A distributed system can only guarantee two of the following three: \nConsistency (all nodes see same data), Availability (every request gets a response), and \nPartition Tolerance (system works despite network failures)."
+  },
+  {
+    "title": "CDN",
+    "body": "CDN (Content Delivery Network): A geographically distributed network of servers that\n caches static content (images, CSS, JS) closer to users to reduce latency and offload \n the origin server."
+  },
+  {
+    "title": "Circuit Breaker",
+    "body": "Circuit Breaker: A design pattern that detects failures (like a slow database) and \ntemporarily stops sending requests to the failing service, preventing cascading failures \nacross the system."
+  },
+  {
+    "title": "Consistent Hashing",
+    "body": "Consistent Hashing: A technique used in distributed systems (like caching or sharding) \nto minimize reorganization when servers are added or removed. Only a fraction of keys need \nto be remapped."
+  },
+  {
+    "title": "Database Sharding",
+    "body": "Database Sharding: Splitting a large database into smaller, faster, and more manageable parts\n called \"shards,\" distributed across multiple servers. Each shard holds a subset of the \n data (e.g., users A-M on Shard 1, N-Z on Shard 2)."
+  },
+  {
+    "title": "Horizontal Scaling",
+    "body": "Horizontal Scaling: Adding more machines to your pool of resources \n(e.g., adding more web servers). This is preferred over vertical scaling \n(upgrading a single machine) for high-availability systems.\nit needs extra servers with same ram and config according to its parallel servers."
+  },
+  {
+    "title": "Leader Follower Replication",
+    "body": "Leader-Follower Replication: One database node (Leader) handles all writes and\n replicates data to read-only nodes (Followers). This improves read throughput but can\n  cause replication lag."
+  },
+  {
+    "title": "Load Balancing",
+    "body": "Load Balancing: A load balancer distributes incoming network traffic across multiple servers \nto ensure no single server bears too much load. It improves responsiveness and availability. \nIf one server fails, the load balancer redirects traffic to the remaining healthy ones.\nngnix is a real world tool used to implement or manage the server ."
+  },
+  {
+    "title": "Message Queues",
+    "body": "Message Queues: Asynchronous communication tools (like Kafka or RabbitMQ) that decouple \nservices. Producers send messages to a queue, and consumers process them later, \nsmoothing out traffic spikes."
+  },
+  {
+    "title": "Rate Limiting",
+    "body": "Rate Limiting: Controlling the number of requests a user can make in a given time period to\n prevent abuse and ensure system stability. Often implemented using token bucket or \n sliding window algorithms."
+  },
+  {
+    "title": "Vertical Scaling",
+    "body": "Vertical Scaling: Increasing the power of an existing machine (e.g., adding more RAM or CPU).\n It has a hard limit and creates a single point of failure.\nit is used to say generally that increasing ram or capacity of a server and later \nthe optimization is horizontal scaling."
+  }
+]

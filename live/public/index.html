@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knowledge Assistant</title>
+<style>body{margin:0;background:#f4f6f2;color:#183b35;font:17px/1.6 system-ui}main{max-width:820px;margin:6vh auto;padding:20px}small{letter-spacing:2px;font-weight:bold;color:#327364}h1{font:clamp(36px,7vw,68px) Georgia;margin:20px 0}input{font:inherit;width:100%;box-sizing:border-box;padding:18px;border:1px solid #59887e;border-radius:12px}article{background:white;border-radius:14px;padding:22px;margin:16px 0}h2{margin:0;font-size:21px}button{cursor:pointer;color:inherit;background:#deebe2;padding:10px 14px;border:0;border-radius:24px;margin:12px 6px 12px 0}</style>
+<main><small>SYSTEM DESIGN / 14 SOURCES</small><h1>Knowledge Assistant</h1>
+<p>Ask a question to find answers quoted from the system design library.</p>
+<form><input required maxlength="500" aria-label="Your question" placeholder="How does caching reduce database load?"><button style="background:#183b35;color:white">Ask a question</button></form>
+<div id="topics"></div><section aria-live="polite"></section></main>
+<script>
+const form=document.querySelector('form');
+const input=document.querySelector('input');
+const results=document.querySelector('section');
+for(const question of ['What is the CAP theorem?', 'Horizontal vs vertical scaling','How does rate limiting work?']){
+ const button=document.createElement('button');
+ button.textContent=question;
+ button.onclick=()=>{input.value=question;form.requestSubmit()};
+ document.querySelector('#topics').append(button);
+}
+let request=0;
+form.onsubmit=async event=>{
+ event.preventDefault();
+ const current=++request;
+ results.textContent='Searching sources…';
+ try{
+  const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(current!==request)return;
+  const card=document.createElement('article');
+  card.style.whiteSpace='pre-line';
+  card.textContent=data.answer;
+  results.replaceChildren(card);
+  data.sources.forEach((source,i)=>{
+   const label=document.createElement('div');
+   label.textContent='['+(i+1)+'] '+source;
+   results.append(label);
+  });
+ }catch{if(current===request)results.textContent='Could not reach the library. Please try again.'}
+};
+</script></html>

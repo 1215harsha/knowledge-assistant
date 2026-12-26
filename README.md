@@ -1,3 +1,5 @@
+[Live Knowledge Assistant](https://knowledge-assistant-1215harsha.vercel.app) — The live/ directory contains the deployed extractive question-answering app. It ranks passages from 14 system design notes and quotes them with references. The Python project below is a separate implementation requiring its own model configuration.
+
 # Knowledge Assistant
 
 **System design answers with evidence you can inspect.**
@@ -134,3 +136,4 @@ Present the frontend and backend as **one full-stack project**. Include a screen
 Suggested resume bullet:
 
 > Built a full-stack document Q&A assistant using React, FastAPI, LangChain, and FAISS, with semantic retrieval, inspectable source excerpts, API rate limiting, and automated regression tests.
+
